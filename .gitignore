@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# macOS
+.DS_Store
+
+# Vite
+*.local
+
+# Logs
+npm-debug.log*
+
+# Old/archive files
+luevano-co/
+luevano-co.zip
+scripts/
