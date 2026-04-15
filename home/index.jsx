@@ -1,4 +1,5 @@
 import React from "react";
+import { Helmet } from "react-helmet-async";
 import { SharedNavbar } from "../src/components/SharedNavbar";
 import { Header30 } from "./components/Header30";
 import { Layout357 } from "./components/Layout357";
@@ -13,6 +14,10 @@ import { SharedFooter } from "../src/components/SharedFooter";
 export default function Page() {
   return (
     <div>
+      <Helmet>
+        <title>Luevano &amp; Co | Hair Salon in Lancaster, CA</title>
+        <meta name="description" content="Luxury hair color, extensions &amp; lashes in Lancaster, CA. Book your personal stylist at Luevano &amp; Co — the beauty salon Lancaster CA trusts." />
+      </Helmet>
       <SharedNavbar />
       <Header30 />
       <Layout357 />
