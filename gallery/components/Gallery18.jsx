@@ -52,7 +52,9 @@ const spaceImages = [
 export function Gallery18() {
   const carouselState = useCarousel();
   return (
-    <section id="relume">
+    // overflow-hidden prevents carousel content from widening the page on mobile,
+    // which was causing the browser viewport to zoom out
+    <section id="relume" className="overflow-hidden">
       <div className="px-[5%] py-16 md:py-24 lg:py-28">
         <div className="container">
           <div className="rb-12 mb-12 text-center md:mb-18 lg:mb-20">
@@ -65,10 +67,12 @@ export function Gallery18() {
           </div>
           <Carousel
             setApi={carouselState.setApi}
-            opts={{ loop: true, align: "start" }}
+            opts={{ loop: true, align: "start", watchDrag: true }}
           >
             <div className="relative">
-              <CarouselContent className="ml-0">
+              {/* touch-action: pan-y lets Embla capture horizontal swipes
+                  without the browser intercepting them as page scroll */}
+              <CarouselContent className="ml-0" style={{ touchAction: "pan-y" }}>
                 {spaceImages.map((img, i) => (
                   <CarouselItem key={i} className="basis-1/2 px-3 md:basis-1/3 md:px-4">
                     <div className="w-full">
@@ -76,21 +80,29 @@ export function Gallery18() {
                         src={img.src}
                         alt={img.alt}
                         className="aspect-square size-full object-cover"
+                        draggable="false"
                       />
                     </div>
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious className="hidden md:flex md:size-12 lg:size-14" />
-              <CarouselNext className="hidden md:flex md:size-12 lg:size-14" />
+
+              {/* Arrows: visible on all screen sizes with min 44px touch target */}
+              <CarouselPrevious className="size-11 md:size-12 lg:size-14" />
+              <CarouselNext className="size-11 md:size-12 lg:size-14" />
             </div>
+
             <div className="mt-[30px] flex items-center justify-center md:mt-[46px]">
               {spaceImages.map((_, i) => (
+                // Enlarged touch target for dots: 44px invisible wrapper around 8px dot
                 <button
                   key={i}
                   onClick={carouselState.handleDotClick(i)}
-                  className={carouselState.dotClassName(i)}
-                />
+                  className="flex size-11 items-center justify-center"
+                  aria-label={`Go to slide ${i + 1}`}
+                >
+                  <span className={carouselState.dotClassName(i)} />
+                </button>
               ))}
             </div>
           </Carousel>
