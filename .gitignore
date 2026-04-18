@@ -23,3 +23,6 @@ luevano-co/
 luevano-co.zip
 scripts/
 .vercel
+
+# Claude Code local settings (contains API keys)
+.claude/settings.local.json

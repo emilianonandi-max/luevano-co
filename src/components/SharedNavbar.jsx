@@ -58,7 +58,7 @@ export function SharedNavbar() {
             onClick={nav.toggleMobileMenu}
           >
             <motion.span
-              className="my-[3px] h-0.5 w-6 bg-black"
+              className="my-[3px] h-0.5 w-6" style={{ backgroundColor: '#F5ECD7' }}
               animate={nav.animateMobileMenuButtonSpan}
               variants={{
                 open: { translateY: 8, transition: { delay: 0.1 } },
@@ -67,7 +67,7 @@ export function SharedNavbar() {
               }}
             />
             <motion.span
-              className="my-[3px] h-0.5 w-6 bg-black"
+              className="my-[3px] h-0.5 w-6" style={{ backgroundColor: '#F5ECD7' }}
               animate={nav.animateMobileMenu}
               variants={{
                 open: { width: 0, transition: { duration: 0.1 } },
@@ -75,7 +75,7 @@ export function SharedNavbar() {
               }}
             />
             <motion.span
-              className="my-[3px] h-0.5 w-6 bg-black"
+              className="my-[3px] h-0.5 w-6" style={{ backgroundColor: '#F5ECD7' }}
               animate={nav.animateMobileMenuButtonSpan}
               variants={{
                 open: { translateY: -8, transition: { delay: 0.1 } },
